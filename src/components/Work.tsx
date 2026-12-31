@@ -9,6 +9,7 @@ const filters: Category[] = ['All', 'RAG', 'Agents', 'Scraping', 'Full-stack'];
 
 export default function Work() {
   const [activeFilter, setActiveFilter] = useState<Category>('All');
+  const [activeId, setActiveId] = useState(caseStudies[0].id);
   const [selected, setSelected] = useState<CaseStudy | null>(null);
   const closeModal = useCallback(() => setSelected(null), []);
 
@@ -28,6 +29,16 @@ export default function Work() {
     [activeFilter],
   );
 
+  const active = visible.find((project) => project.id === activeId) ?? visible[0];
+
+  const handleRowClick = (project: CaseStudy) => {
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 960px)').matches) {
+      setSelected(project);
+      return;
+    }
+    setActiveId(project.id);
+  };
+
   return (
     <section className="section work-section" id="work" aria-labelledby="work-title">
       <div className="wrap">
@@ -41,7 +52,7 @@ export default function Work() {
           <div className="section-head-side">
             <p className="section-lead">
               Eight systems from my GitHub, each with the problem, the architecture and the engineering
-              calls behind it. Start with a featured file or filter by type.
+              calls behind it. Hover a file to preview it, then open the full brief.
             </p>
             <a className="ghost-link" href={profile.github} target="_blank" rel="noreferrer noopener">
               <Github size={16} aria-hidden="true" />
@@ -71,32 +82,73 @@ export default function Work() {
           </span>
         </Reveal>
 
-        <div className={`case-grid ${activeFilter !== 'All' ? 'is-filtered' : ''}`}>
-          {visible.map((project, index) => (
-            <Reveal
-              key={project.id}
-              delay={Math.min(index * 45, 180)}
-              className={`case-cell ${index === 0 ? 'is-feature' : ''}`}
-            >
-              <article className="case-card project-card">
-                <div className={`case-visual visual-${project.visual}`}>
-                  <div className="case-visual-bar mono">
-                    <span>fig. {project.number}</span>
-                    <span>{project.kicker}</span>
+        <div className="work-layout">
+          <div className={`case-index ${activeFilter !== 'All' ? 'is-filtered' : ''}`}>
+            {visible.map((project, index) => {
+              const isActive = project.id === active?.id;
+              return (
+                <Reveal
+                  key={project.id}
+                  delay={Math.min(index * 40, 160)}
+                  className="case-cell"
+                >
+                  <article className={`case-card case-row ${isActive ? 'is-active' : ''}`}>
+                    <button
+                      type="button"
+                      className="case-row-hit"
+                      aria-label={`Preview ${project.title} case file`}
+                      onClick={() => handleRowClick(project)}
+                      onMouseEnter={() => setActiveId(project.id)}
+                      onFocus={() => setActiveId(project.id)}
+                    />
+                    <span className="case-row-num mono" aria-hidden="true">
+                      {project.number}
+                    </span>
+                    <div className="case-row-info">
+                      <span className="case-cat mono">{project.categories.join(' / ')}</span>
+                      <h3>{project.title}</h3>
+                      <p className="case-row-summary">{project.summary}</p>
+                    </div>
+                    <div className="case-row-actions">
+                      <button
+                        type="button"
+                        className="case-row-open"
+                        aria-label={`Read case file: ${project.title}`}
+                        title="Read case file"
+                        onClick={() => setSelected(project)}
+                      >
+                        <BookOpen size={16} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          {active && (
+            <aside className="case-stage" aria-label={`Case file preview: ${active.title}`}>
+              <div className="case-stage-inner" key={active.id}>
+                <div className="case-stage-frame">
+                  <div className={`case-visual visual-${active.visual}`}>
+                    <div className="case-visual-bar mono">
+                      <span>fig. {active.number}</span>
+                      <span>{active.kicker}</span>
+                    </div>
+                    <ProjectVisual type={active.visual} />
                   </div>
-                  <ProjectVisual type={project.visual} />
                 </div>
 
-                <div className="case-body">
+                <div className="case-stage-body">
                   <div className="case-meta">
-                    <span className="case-cat mono">{project.categories.join(' / ')}</span>
-                    <span className="case-num mono">{project.number} / 08</span>
+                    <span className="case-cat mono">{active.categories.join(' / ')}</span>
+                    <span className="case-num mono">{active.number} / 08</span>
                   </div>
-                  <h3>{project.title}</h3>
-                  <p className="case-summary">{project.summary}</p>
+                  <h3>{active.title}</h3>
+                  <p className="case-summary">{active.summary}</p>
 
                   <div className="case-metrics">
-                    {(index === 0 ? project.metrics.slice(0, 3) : project.metrics.slice(0, 2)).map((metric) => (
+                    {active.metrics.slice(0, 3).map((metric) => (
                       <div key={metric.label}>
                         <strong>{metric.value}</strong>
                         <span>{metric.label}</span>
@@ -105,17 +157,17 @@ export default function Work() {
                   </div>
 
                   <div className="case-stack" aria-label="Tech stack">
-                    {project.stack.slice(0, 4).map((item) => (
+                    {active.stack.slice(0, 4).map((item) => (
                       <span key={item}>{item}</span>
                     ))}
-                    {project.stack.length > 4 && <span>+{project.stack.length - 4}</span>}
+                    {active.stack.length > 4 && <span>+{active.stack.length - 4}</span>}
                   </div>
 
                   <div className="case-actions">
                     <button
                       type="button"
-                      className="case-link project-case-btn"
-                      onClick={() => setSelected(project)}
+                      className="case-link case-stage-open"
+                      onClick={() => setSelected(active)}
                     >
                       <BookOpen size={16} aria-hidden="true" />
                       Read case file
@@ -123,18 +175,18 @@ export default function Work() {
                     </button>
                     <a
                       className="case-repo"
-                      href={project.repo}
+                      href={active.repo}
                       target="_blank"
                       rel="noreferrer noopener"
-                      aria-label={`${project.title} source code on GitHub`}
+                      aria-label={`${active.title} source code on GitHub`}
                     >
                       <Github size={17} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
-              </article>
-            </Reveal>
-          ))}
+              </div>
+            </aside>
+          )}
         </div>
 
         <Reveal className="lab-block">

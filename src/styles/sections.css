@@ -13,17 +13,36 @@
 }
 
 .service-row {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(230px, 0.9fr) minmax(0, 1.2fr) minmax(170px, 0.62fr);
   gap: clamp(20px, 4vw, 56px);
   align-items: start;
-  padding: clamp(26px, 3.2vw, 38px) 0;
+  padding: clamp(26px, 3.2vw, 38px) clamp(8px, 1.2vw, 16px);
   border-bottom: 1px solid var(--line);
-  transition: background-color 0.25s ease;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--signal);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .service-row:hover {
-  background: rgba(251, 249, 243, 0.7);
+  background: var(--paper);
+  box-shadow: 0 18px 36px rgba(17, 20, 24, 0.05);
+}
+
+.service-row:hover::before {
+  transform: scaleY(1);
 }
 
 .service-head {
@@ -34,9 +53,12 @@
 
 .service-num {
   flex: none;
-  color: var(--cobalt);
-  font-size: 0.6rem;
-  letter-spacing: 0.06em;
+  color: var(--signal);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2vw, 1.85rem);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: 0;
 }
 
 .service-head h3 {
@@ -99,26 +121,38 @@
   justify-content: space-between;
   gap: 24px;
   margin-top: clamp(36px, 5vw, 56px);
-  padding: clamp(20px, 2.6vw, 28px);
-  border: 1px solid var(--line);
+  padding: clamp(22px, 2.8vw, 32px);
+  border: 1px solid var(--cobalt-deep);
   border-radius: var(--radius);
-  background: var(--paper);
+  background:
+    radial-gradient(420px 240px at 92% 0%, rgba(147, 163, 255, 0.35), transparent 70%),
+    var(--cobalt);
+  color: var(--ivory);
 }
 
 .services-cta p {
   max-width: 62ch;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   line-height: 1.62;
-  color: var(--ink-soft);
+  color: rgba(243, 240, 231, 0.86);
 }
 
 .services-cta strong {
-  color: var(--ink);
+  color: var(--ivory);
   font-weight: 650;
 }
 
 .services-cta .btn {
   flex: none;
+  background: var(--ivory);
+  border-color: var(--ivory);
+  color: var(--ink);
+}
+
+.services-cta .btn:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
 }
 
 /* ---------- Approach (dark) ---------- */

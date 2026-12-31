@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import ProofBar from './components/ProofBar';
+import Ticker from './components/Ticker';
 import Work from './components/Work';
 import Services from './components/Services';
 import Approach from './components/Approach';
@@ -26,6 +27,7 @@ export default function App() {
       <main id="main">
         <Hero onOpenAsk={openAsk} />
         <ProofBar />
+        <Ticker />
         <Work />
         <Services />
         <Approach />
