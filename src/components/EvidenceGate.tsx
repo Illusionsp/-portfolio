@@ -37,6 +37,11 @@ export default function EvidenceGate() {
   return (
     <div className="gate" role="group" aria-label="Live retrieval trace demo">
       <div className="gate-head">
+        <span className="gate-dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
         <span className="gate-live">
           <span className="status-dot" aria-hidden="true" />
           Live trace

@@ -62,9 +62,10 @@ export default function Contact() {
 
   return (
     <section className="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div className="wrap contact-grid">
+      <div className="wrap">
+        <div className="contact-grid">
         <Reveal className="contact-copy">
-          <span className="eyebrow eyebrow-light">07 / Contact</span>
+          <span className="eyebrow">07 / Contact</span>
           <h2 id="contact-title">
             Have a messy source or an AI idea? <em>Let’s make it useful.</em>
           </h2>
@@ -229,6 +230,7 @@ export default function Contact() {
             )}
           </form>
         </Reveal>
+        </div>
       </div>
     </section>
   );

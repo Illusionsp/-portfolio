@@ -140,10 +140,16 @@ export default function AskWidget({ open, onOpen, onClose }: AskWidgetProps) {
           aria-label="Open Ask my work — on-device RAG demo"
         >
           <span className="ask-fab-icon">
-            <Sparkles size={16} aria-hidden="true" />
+            <Sparkles size={15} aria-hidden="true" />
           </span>
           <span className="ask-fab-label">Ask my work</span>
-          <span className="ask-fab-dot" aria-hidden="true" />
+          <span className="ask-fab-bars" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
         </button>
       )}
 

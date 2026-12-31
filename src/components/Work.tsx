@@ -128,6 +128,15 @@ export default function Work() {
 
           {active && (
             <aside className="case-stage" aria-label={`Case file preview: ${active.title}`}>
+              <div className="case-stage-bar" aria-hidden="true">
+                <span className="gate-dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span>lab preview · live</span>
+                <span>case {active.number} / 08</span>
+              </div>
               <div className="case-stage-inner" key={active.id}>
                 <div className="case-stage-frame">
                   <div className={`case-visual visual-${active.visual}`}>

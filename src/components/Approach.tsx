@@ -8,13 +8,13 @@ export default function Approach() {
       <div className="wrap">
         <Reveal className="section-head section-head-split">
           <div>
-            <span className="eyebrow eyebrow-light">03 / How I work</span>
+            <span className="eyebrow">03 / How I work</span>
             <h2 id="approach-title">
               Evidence first. <em>Then automation.</em>
             </h2>
           </div>
           <div className="section-head-side">
-            <p className="section-lead section-lead-light">
+            <p className="section-lead">
               The demo is the easy part. What clients pay for is the system around it — retrieval
               that admits uncertainty, agents that check their own work, pipelines that notice when
               the world changes, and costs you can see.
@@ -48,10 +48,10 @@ export default function Approach() {
         <Reveal className="process-board" delay={50}>
           <div className="process-head">
             <div>
-              <span className="eyebrow eyebrow-light">From brief to handover</span>
+              <span className="eyebrow">From brief to handover</span>
               <h3>A calm, visible process.</h3>
             </div>
-            <a className="ghost-link ghost-link-light" href="#contact">
+            <a className="ghost-link" href="#contact">
               Have a brief? Start here
               <ArrowRight size={15} aria-hidden="true" />
             </a>
@@ -59,7 +59,7 @@ export default function Approach() {
           <ol className="process-steps">
             {processSteps.map((step) => (
               <li key={step.number} className="process-step">
-                <span className="mono process-num">{step.number}</span>
+                <span className="mono process-num">Step {step.number}</span>
                 <h4>{step.title}</h4>
                 <p>{step.body}</p>
               </li>
