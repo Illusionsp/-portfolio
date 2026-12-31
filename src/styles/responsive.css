@@ -125,17 +125,26 @@
     margin-bottom: 0;
   }
 
-  .about-grid {
+  .about-chapters {
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 0;
+    margin-top: 34px;
   }
 
-  .about-visual {
-    position: static;
-    max-width: 520px;
+  .about-chapter {
+    padding: 22px 0 24px;
   }
 
-  .about-content .section-head h2 {
+  .about-chapter h3 {
+    max-width: 24ch;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+  }
+
+  .about-chapter p {
+    max-width: 68ch;
+  }
+
+  .about-heading .section-head h2 {
     max-width: 18ch;
   }
 
@@ -281,7 +290,23 @@
 
   .about-facts {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 0;
+    margin-top: 26px;
+    padding: 4px 0;
+  }
+
+  .about-facts > div {
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .about-facts > div:last-child {
+    border-bottom: 0;
+  }
+
+  .about-facts dt {
+    width: 68px;
   }
 
   .footer-top {
@@ -387,8 +412,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .about-photo-back {
-    inset: 12px -10px -10px 12px;
+  .about-top {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 22px;
+  }
+
+  .about-seal {
+    width: 142px;
+  }
+
+  .about-heading .section-head h2 {
+    font-size: clamp(2.1rem, 10.5vw, 2.9rem);
   }
 
   .form-row {
