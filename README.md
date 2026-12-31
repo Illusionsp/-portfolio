@@ -1,15 +1,21 @@
 # Aschalew Getahun — AI Engineer Portfolio
 
 A freelance-focused portfolio for **Aschalew Getahun**, built with Vite, React 19 and TypeScript.
-Design language: warm grid paper, deep teal, lamp/circuit motifs, and an evidence-first tone aimed at
-clients on Djinni, Upwork and Toptal.
+Design direction: **Systems Lab** — warm ivory paper, near-black ink, electric cobalt, editorial serif
+headlines and mono technical labels. The visual system is built around evidence-first AI engineering
+rather than a generic developer-portfolio template.
 
 ## What is inside
 
-- **Hero & proof bar** — positioning, availability, key numbers and CV download.
-- **Selected work** — eight case studies with filterable cards, live mini-visuals and full case-study modals.
-- **Services, approach & process** — RAG, AI agents, scraping/data pipelines and full-stack AI builds.
-- **Story, experience & skills** — the café/restaurant full-stack chapter through to evidence-first AI.
+- **Hero & evidence gate** — positioning, availability, CV download and a live retrieval trace panel
+  (retrieve → gate → cited answer) that runs on the same on-device engine as “Ask my work”.
+- **Proof bar** — four GitHub and delivery numbers in a dark band under the hero.
+- **Selected work** — eight case files with filters, mini engineering diagrams, metrics, tech stacks and
+  full case-study modals; plus a compact lab-notes index of six more repositories.
+- **Services, approach & process** — outcome-focused RAG, agent, scraping and full-stack offers, four
+  engineering principles and a four-step delivery process.
+- **Story, experience & skills** — a portrait-led about section, the café/restaurant full-stack chapter
+  through to evidence-first AI, experience, education and a grouped toolkit.
 - **Contact** — copy-to-clipboard email, direct links, availability card and a `mailto:` enquiry form.
 - **“Ask my work”** — an on-device retrieval demo that searches 24 curated notes in the browser using
   BM25-style keyword scoring. It shows the matched sources and refuses out-of-scope questions instead of
@@ -51,9 +57,9 @@ Requires Node.js 20+.
 ## Assets
 
 - `public/Aschalew_Getahun_CV.pdf` — downloadable CV (also linked from the nav and hero).
-- `public/og-cover.png` — 1200×630 social preview image.
-- `public/aschalew-portrait.webp` / `.jpg` — hero and OG portrait.
-- `public/avatar.png`, `public/avatar-64.png` — nav/footer avatar and favicon.
+- `public/og-cover.png` — 1200×630 social preview image in the Systems Lab identity.
+- `public/aschalew-portrait.webp` / `.jpg` — about-section portrait.
+- `public/avatar.png`, `public/avatar-64.png` — favicon and social assets.
 
 ## Deployment
 

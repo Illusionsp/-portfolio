@@ -1,4 +1,4 @@
-/* Project visuals — miniature UI illustrations built from pure CSS --------- */
+/* Project visuals — miniature engineering diagrams built from pure CSS ------- */
 
 .pv {
   position: relative;
@@ -15,28 +15,28 @@
   align-items: center;
   gap: 4px;
   padding: 4px 8px;
-  border: 1px solid rgba(47, 124, 113, 0.2);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(33, 64, 245, 0.22);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.9);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.25;
-  color: var(--teal-deep);
+  color: var(--cobalt-deep);
   white-space: nowrap;
 }
 
 .pv-chip.amber {
-  border-color: rgba(201, 138, 24, 0.32);
-  background: #fff4dc;
-  color: #855808;
+  border-color: rgba(255, 90, 54, 0.32);
+  background: var(--signal-soft);
+  color: #a2331a;
 }
 
 .pv-chip.teal {
   border-color: transparent;
-  background: var(--teal-deep);
-  color: #fff;
+  background: var(--ink);
+  color: var(--ivory);
 }
 
 .pv-chip.ghost {
@@ -52,7 +52,7 @@
   width: 17px;
   height: 17px;
   border-radius: 50%;
-  background: var(--teal-deep);
+  background: var(--cobalt);
   color: #fff;
 }
 
@@ -60,11 +60,11 @@
   display: block;
   height: 5px;
   border-radius: 4px;
-  background: #d9e5e2;
+  background: #ded9cc;
 }
 
 .pv-line.accent {
-  background: var(--lamp);
+  background: var(--cobalt);
 }
 
 /* Company Brain ----------------------------------------------------------- */
@@ -78,9 +78,9 @@
   flex: 0 1 150px;
   padding: 11px 12px 10px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fff;
-  box-shadow: 0 8px 18px rgba(18, 59, 53, 0.09);
+  box-shadow: 0 10px 20px rgba(17, 20, 24, 0.08);
   transform: rotate(-1.6deg);
 }
 
@@ -95,7 +95,7 @@
 }
 
 .pv-doc-head svg {
-  color: var(--teal);
+  color: var(--cobalt);
 }
 
 .pv-doc .pv-line {
@@ -106,11 +106,11 @@
   display: inline-block;
   margin-top: 5px;
   padding: 3px 6px;
-  border-radius: 4px;
-  background: var(--chip);
+  border-radius: 3px;
+  background: var(--cobalt-soft);
   font-family: var(--font-mono);
   font-size: 0.5rem;
-  color: var(--teal-deep);
+  color: var(--cobalt-deep);
 }
 
 .pv-flow-col {
@@ -129,21 +129,21 @@
   gap: 6px;
   padding: 6px 8px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.9);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
 }
 
 .pv-gate-row {
   justify-content: flex-start;
-  background: rgba(255, 249, 236, 0.9);
-  border-color: rgba(201, 138, 24, 0.25);
+  background: #fff4ef;
+  border-color: rgba(255, 90, 54, 0.24);
 }
 
 .pv-num {
   font-size: 0.9rem;
-  font-weight: 760;
+  font-weight: 750;
   line-height: 1;
-  color: var(--teal-deep);
+  color: var(--cobalt);
 }
 
 .pv-answer-mini {
@@ -151,8 +151,8 @@
   align-items: center;
   gap: 7px;
   padding: 7px 9px;
-  border: 1px solid rgba(47, 124, 113, 0.22);
-  border-radius: 8px;
+  border: 1px solid rgba(33, 64, 245, 0.24);
+  border-radius: 6px;
   background: #fff;
   font-size: 0.68rem;
   font-weight: 650;
@@ -179,27 +179,27 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  color: var(--teal-soft);
+  color: var(--line-strong);
 }
 
 .pv-agent {
   padding: 5px 8px;
   border: 1px solid var(--line);
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.92);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.94);
   font-family: var(--font-mono);
   font-size: 0.55rem;
   font-weight: 500;
   color: var(--ink-2);
-  box-shadow: 0 3px 8px rgba(18, 59, 53, 0.05);
+  box-shadow: 0 3px 8px rgba(17, 20, 24, 0.05);
 }
 
 .pv-email {
   padding: 11px 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fff;
-  box-shadow: 0 12px 24px rgba(18, 59, 53, 0.1);
+  box-shadow: 0 12px 24px rgba(17, 20, 24, 0.09);
 }
 
 .pv-email-head {
@@ -217,9 +217,9 @@
 .pv-stamp {
   display: inline-flex;
   padding: 3px 6px;
-  border: 1px solid rgba(30, 155, 116, 0.35);
-  border-radius: 4px;
-  background: rgba(30, 155, 116, 0.1);
+  border: 1px solid rgba(24, 165, 106, 0.35);
+  border-radius: 3px;
+  background: rgba(24, 165, 106, 0.1);
   font-family: var(--font-mono);
   font-size: 0.5rem;
   font-weight: 600;
@@ -249,9 +249,9 @@
 
 .pv-table {
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fff;
-  box-shadow: 0 12px 24px rgba(18, 59, 53, 0.09);
+  box-shadow: 0 12px 24px rgba(17, 20, 24, 0.08);
   overflow: hidden;
 }
 
@@ -267,7 +267,7 @@
 
 .pv-table-head {
   border-top: 0;
-  background: var(--mist);
+  background: var(--ivory-2);
   font-family: var(--font-mono);
   font-size: 0.52rem;
   letter-spacing: 0.06em;
@@ -276,12 +276,12 @@
 }
 
 .pv-table-row.broken {
-  background: #fff9ed;
-  color: #8b6220;
+  background: #fff4ef;
+  color: #9a3b22;
 }
 
 .pv-table-row.healed {
-  background: rgba(232, 245, 240, 0.6);
+  background: rgba(24, 165, 106, 0.08);
 }
 
 .pv-skeleton {
@@ -289,7 +289,7 @@
   width: fit-content;
   padding: 0 5px;
   border-radius: 3px;
-  background: repeating-linear-gradient(90deg, #ecd9b6 0 4px, transparent 4px 7px);
+  background: repeating-linear-gradient(90deg, #efc8ba 0 4px, transparent 4px 7px);
   color: transparent;
 }
 
@@ -299,7 +299,7 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  color: var(--teal-soft);
+  color: var(--line-strong);
 }
 
 /* Tena LeAdam ------------------------------------------------------------- */
@@ -311,10 +311,10 @@
 .pv-phone {
   width: min(100%, 236px);
   padding: 10px 10px 11px;
-  border: 1.5px solid var(--teal-deep);
-  border-radius: 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
   background: #fff;
-  box-shadow: 0 14px 28px rgba(18, 59, 53, 0.13);
+  box-shadow: 0 14px 28px rgba(17, 20, 24, 0.12);
 }
 
 .pv-phone-head {
@@ -341,8 +341,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 3px rgba(30, 155, 116, 0.16);
+  background: #18a56a;
+  box-shadow: 0 0 0 3px rgba(24, 165, 106, 0.16);
 }
 
 .pv-bubble {
@@ -354,7 +354,7 @@
   max-width: 92%;
   margin-top: 8px;
   padding: 7px 9px;
-  border-radius: 10px 10px 10px 3px;
+  border-radius: 9px 9px 9px 3px;
   font-size: 0.72rem;
   line-height: 1.35;
 }
@@ -369,15 +369,15 @@
 
 .pv-bubble.user {
   margin-left: auto;
-  border-radius: 10px 10px 3px 10px;
-  background: var(--mist);
+  border-radius: 9px 9px 3px 9px;
+  background: var(--ivory-2);
   color: var(--ink-2);
 }
 
 .pv-bubble.bot {
-  border: 1px solid rgba(47, 124, 113, 0.24);
-  background: #eef8f4;
-  color: var(--teal-dark);
+  border: 1px solid rgba(33, 64, 245, 0.24);
+  background: #eef1ff;
+  color: var(--cobalt-deep);
 }
 
 .pv-alert {
@@ -386,14 +386,14 @@
   gap: 6px;
   margin-top: 9px;
   padding: 6px 8px;
-  border: 1px solid rgba(201, 138, 24, 0.3);
-  border-radius: 8px;
-  background: #fff4dc;
+  border: 1px solid rgba(255, 90, 54, 0.3);
+  border-radius: 6px;
+  background: var(--signal-soft);
   font-family: var(--font-mono);
   font-size: 0.51rem;
   font-weight: 500;
   line-height: 1.35;
-  color: #7b520a;
+  color: #9a3b22;
 }
 
 /* CSA IoT ----------------------------------------------------------------- */
@@ -408,7 +408,7 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  color: var(--teal-soft);
+  color: var(--line-strong);
 }
 
 .pv-funnel-item {
@@ -419,17 +419,17 @@
   gap: 1px;
   padding: 9px 6px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 7px;
   background: #fff;
-  box-shadow: 0 6px 14px rgba(18, 59, 53, 0.07);
+  box-shadow: 0 6px 14px rgba(17, 20, 24, 0.06);
 }
 
 .pv-funnel-item strong {
   font-size: 0.94rem;
-  font-weight: 770;
+  font-weight: 750;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  color: var(--teal-deep);
+  color: var(--cobalt);
 }
 
 .pv-funnel-item small {
@@ -443,9 +443,9 @@
 .pv-chart {
   padding: 10px 12px 9px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fff;
-  box-shadow: 0 12px 24px rgba(18, 59, 53, 0.09);
+  box-shadow: 0 12px 24px rgba(17, 20, 24, 0.08);
 }
 
 .pv-bars {
@@ -460,11 +460,11 @@
 .pv-bars span {
   flex: 1;
   border-radius: 3px 3px 0 0;
-  background: linear-gradient(180deg, var(--teal-soft), var(--teal-deep));
+  background: linear-gradient(180deg, var(--cobalt-light), var(--cobalt));
 }
 
 .pv-bars span:nth-child(4n + 2) {
-  background: linear-gradient(180deg, #f3c45e, var(--lamp-deep));
+  background: linear-gradient(180deg, #ff8d70, var(--signal));
 }
 
 .pv-chart-foot {
@@ -498,7 +498,7 @@
   gap: 4px;
   padding: 7px 4px 6px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 7px;
   background: #fff;
 }
 
@@ -508,16 +508,26 @@
   width: 23px;
   height: 23px;
   border-radius: 50%;
-  background: var(--chip);
+  background: var(--cobalt-soft);
   font-family: var(--font-mono);
   font-size: 0.6rem;
   font-weight: 700;
-  color: var(--teal-deep);
+  color: var(--cobalt-deep);
 }
 
 .pv-model:nth-child(2) span {
-  background: #fff1d4;
-  color: #855808;
+  background: #ffe7df;
+  color: #a2331a;
+}
+
+.pv-model:nth-child(3) span {
+  background: rgba(24, 165, 106, 0.14);
+  color: #136c50;
+}
+
+.pv-model:nth-child(4) span {
+  background: var(--ivory-2);
+  color: var(--ink);
 }
 
 .pv-model small {
@@ -534,8 +544,8 @@
   gap: 10px;
   padding: 7px 10px;
   border: 1px dashed var(--line-strong);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.65);
   font-size: 0.54rem;
   color: var(--muted);
 }
@@ -552,10 +562,10 @@
   align-items: center;
   gap: 9px;
   padding: 9px 10px;
-  border: 1px solid rgba(47, 124, 113, 0.22);
-  border-radius: 10px;
+  border: 1px solid rgba(33, 64, 245, 0.22);
+  border-radius: 8px;
   background: #fff;
-  box-shadow: 0 10px 22px rgba(18, 59, 53, 0.08);
+  box-shadow: 0 10px 22px rgba(17, 20, 24, 0.08);
 }
 
 .pv-synthesis-icon {
@@ -564,9 +574,9 @@
   flex: none;
   width: 28px;
   height: 28px;
-  border-radius: 8px;
-  background: var(--teal-deep);
-  color: var(--lamp);
+  border-radius: 6px;
+  background: var(--cobalt);
+  color: #fff;
 }
 
 .pv-synthesis div {
@@ -600,13 +610,13 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  color: var(--teal-soft);
+  color: var(--line-strong);
 }
 
 .pv-loop-node {
   padding: 6px 8px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 5px;
   background: #fff;
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -616,15 +626,15 @@
 }
 
 .pv-loop-node.warn {
-  border-color: rgba(201, 138, 24, 0.35);
-  background: #fff4dc;
-  color: #7b520a;
+  border-color: rgba(255, 90, 54, 0.35);
+  background: var(--signal-soft);
+  color: #9a3b22;
 }
 
 .pv-loop-node.ok {
-  border-color: var(--teal-deep);
-  background: var(--teal-deep);
-  color: #fff;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
 }
 
 .pv-rewrite {
@@ -633,12 +643,12 @@
   justify-content: center;
   gap: 6px;
   padding: 6px 9px;
-  border: 1px dashed rgba(47, 124, 113, 0.4);
-  border-radius: 8px;
+  border: 1px dashed rgba(33, 64, 245, 0.4);
+  border-radius: 6px;
   background: rgba(255, 255, 255, 0.65);
   font-family: var(--font-mono);
   font-size: 0.55rem;
-  color: var(--teal-deep);
+  color: var(--cobalt-deep);
 }
 
 .pv-promo {
@@ -649,9 +659,9 @@
   gap: 6px 8px;
   padding: 8px 10px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fff;
-  box-shadow: 0 10px 22px rgba(18, 59, 53, 0.08);
+  box-shadow: 0 10px 22px rgba(17, 20, 24, 0.08);
   font-size: 0.55rem;
   color: var(--muted);
 }
@@ -674,9 +684,9 @@
   flex: 0 1 188px;
   padding: 10px 11px 11px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 7px;
   background: #fff;
-  box-shadow: 0 12px 24px rgba(18, 59, 53, 0.1);
+  box-shadow: 0 12px 24px rgba(17, 20, 24, 0.09);
   transform: rotate(-1.4deg);
 }
 
@@ -693,17 +703,17 @@
 }
 
 .pv-page-head svg {
-  color: var(--teal);
+  color: var(--cobalt);
 }
 
 .pv-page-head small {
   margin-left: auto;
   padding: 2px 5px;
-  border-radius: 4px;
-  background: #fff1d4;
+  border-radius: 3px;
+  background: var(--signal-soft);
   font-size: 0.48rem;
   font-weight: 600;
-  color: #855808;
+  color: #a2331a;
 }
 
 .pv-page-grid {
@@ -722,19 +732,19 @@
 .pv-mini-table span {
   height: 10px;
   border-radius: 2px;
-  background: #e2ece9;
+  background: #e8e3d6;
 }
 
 .pv-mini-table span:nth-child(-n + 3) {
-  background: var(--teal-soft);
+  background: var(--cobalt-soft);
 }
 
 .pv-mini-table span:nth-child(3n + 2) {
-  background: #f0d59a;
+  background: #f4cec2;
 }
 
 .pv-mini-table span:nth-child(-n + 3):nth-child(3n + 2) {
-  background: var(--teal-deep);
+  background: var(--cobalt);
 }
 
 .pv-mini-chart {
@@ -750,11 +760,11 @@
 .pv-mini-chart i {
   flex: 1;
   border-radius: 2px 2px 0 0;
-  background: linear-gradient(180deg, var(--teal-soft), var(--teal-deep));
+  background: linear-gradient(180deg, var(--cobalt-light), var(--cobalt));
 }
 
 .pv-mini-chart i:nth-child(2n) {
-  background: linear-gradient(180deg, #f3c45e, var(--lamp-deep));
+  background: linear-gradient(180deg, #ff9d84, var(--signal));
 }
 
 .pv-tags-col {
@@ -769,7 +779,7 @@
   margin: 4px 0 0;
   padding: 4px 7px;
   border: 1px dashed var(--line-strong);
-  border-radius: 6px;
+  border-radius: 5px;
   background: rgba(255, 255, 255, 0.65);
   font-size: 0.5rem;
   white-space: normal;

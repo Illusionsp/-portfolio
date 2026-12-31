@@ -33,22 +33,26 @@ export default function Work() {
       <div className="wrap">
         <Reveal className="section-head section-head-split">
           <div>
-            <span className="eyebrow">Selected work</span>
-            <h2 id="work-title">Systems built to earn trust.</h2>
-            <p className="section-lead">
-              Eight case studies from my GitHub — each with the problem, the architecture and the
-              engineering choices behind it. No “demo-only” magic.
-            </p>
+            <span className="eyebrow">01 / Selected work</span>
+            <h2 id="work-title">
+              Case files, <em>not demos.</em>
+            </h2>
           </div>
-          <a className="ghost-link head-link" href={profile.github} target="_blank" rel="noreferrer noopener">
-            <Github size={17} aria-hidden="true" />
-            All 28 repositories
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          <div className="section-head-side">
+            <p className="section-lead">
+              Eight systems from my GitHub, each with the problem, the architecture and the engineering
+              calls behind it. Start with a featured file or filter by type.
+            </p>
+            <a className="ghost-link" href={profile.github} target="_blank" rel="noreferrer noopener">
+              <Github size={16} aria-hidden="true" />
+              All 28 repositories
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
         </Reveal>
 
-        <Reveal className="filter-row" delay={60}>
-          <div className="filter-pills" role="group" aria-label="Filter case studies by type">
+        <Reveal className="filter-row" delay={50}>
+          <div className="filter-tabs" role="group" aria-label="Filter case files by type">
             {filters.map((filter) => (
               <button
                 key={filter}
@@ -58,7 +62,7 @@ export default function Work() {
                 onClick={() => setActiveFilter(filter)}
               >
                 {filter}
-                <span className="filter-count">{counts[filter]}</span>
+                <span className="filter-count mono">{String(counts[filter]).padStart(2, '0')}</span>
               </button>
             ))}
           </div>
@@ -67,26 +71,32 @@ export default function Work() {
           </span>
         </Reveal>
 
-        <div className="project-grid">
+        <div className={`case-grid ${activeFilter !== 'All' ? 'is-filtered' : ''}`}>
           {visible.map((project, index) => (
-            <Reveal key={project.id} delay={Math.min(index * 55, 220)} className="project-reveal">
-              <article className="project-card">
-                <div className={`project-visual visual-${project.visual}`}>
-                  <span className="project-num mono" aria-hidden="true">
-                    {project.number}
-                  </span>
+            <Reveal
+              key={project.id}
+              delay={Math.min(index * 45, 180)}
+              className={`case-cell ${index === 0 ? 'is-feature' : ''}`}
+            >
+              <article className="case-card project-card">
+                <div className={`case-visual visual-${project.visual}`}>
+                  <div className="case-visual-bar mono">
+                    <span>fig. {project.number}</span>
+                    <span>{project.kicker}</span>
+                  </div>
                   <ProjectVisual type={project.visual} />
                 </div>
-                <div className="project-body">
-                  <div className="project-meta">
-                    <span className="project-cat">{project.categories.join(' · ')}</span>
-                    <span className="project-kicker">{project.kicker}</span>
+
+                <div className="case-body">
+                  <div className="case-meta">
+                    <span className="case-cat mono">{project.categories.join(' / ')}</span>
+                    <span className="case-num mono">{project.number} / 08</span>
                   </div>
                   <h3>{project.title}</h3>
-                  <p className="project-summary">{project.summary}</p>
+                  <p className="case-summary">{project.summary}</p>
 
-                  <div className="project-metrics">
-                    {project.metrics.slice(0, 2).map((metric) => (
+                  <div className="case-metrics">
+                    {(index === 0 ? project.metrics.slice(0, 3) : project.metrics.slice(0, 2)).map((metric) => (
                       <div key={metric.label}>
                         <strong>{metric.value}</strong>
                         <span>{metric.label}</span>
@@ -94,27 +104,31 @@ export default function Work() {
                     ))}
                   </div>
 
-                  <div className="project-stack" aria-label="Tech stack">
+                  <div className="case-stack" aria-label="Tech stack">
                     {project.stack.slice(0, 4).map((item) => (
                       <span key={item}>{item}</span>
                     ))}
-                    {project.stack.length > 4 && <span>+{project.stack.length - 4} more</span>}
+                    {project.stack.length > 4 && <span>+{project.stack.length - 4}</span>}
                   </div>
 
-                  <div className="project-actions">
-                    <button type="button" className="project-case-btn" onClick={() => setSelected(project)}>
+                  <div className="case-actions">
+                    <button
+                      type="button"
+                      className="case-link project-case-btn"
+                      onClick={() => setSelected(project)}
+                    >
                       <BookOpen size={16} aria-hidden="true" />
-                      Read case study
+                      Read case file
                       <ArrowUpRight size={15} aria-hidden="true" />
                     </button>
                     <a
-                      className="icon-link"
+                      className="case-repo"
                       href={project.repo}
                       target="_blank"
                       rel="noreferrer noopener"
                       aria-label={`${project.title} source code on GitHub`}
                     >
-                      <Github size={18} aria-hidden="true" />
+                      <Github size={17} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -126,8 +140,8 @@ export default function Work() {
         <Reveal className="lab-block">
           <div className="lab-head">
             <div>
-              <span className="eyebrow">More from the lab</span>
-              <h3>Experiments, side quests and fundamentals.</h3>
+              <span className="eyebrow">Lab notes</span>
+              <h3>More from the workbench.</h3>
             </div>
             <a className="ghost-link" href={profile.github} target="_blank" rel="noreferrer noopener">
               Browse GitHub
@@ -135,7 +149,7 @@ export default function Work() {
             </a>
           </div>
           <div className="lab-list">
-            {labProjects.map((project) => (
+            {labProjects.map((project, index) => (
               <a
                 key={project.title}
                 className="lab-item"
@@ -143,6 +157,7 @@ export default function Work() {
                 target="_blank"
                 rel="noreferrer noopener"
               >
+                <span className="mono lab-num">{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <strong>{project.title}</strong>
                   <p>{project.summary}</p>

@@ -47,8 +47,8 @@ export default function Nav() {
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="wrap nav-wrap">
         <a className="brand" href="#top" aria-label="Aschalew Getahun — back to top" onClick={() => setOpen(false)}>
-          <span className="brand-mark">
-            <img src="/avatar.png" alt="" width="36" height="36" />
+          <span className="brand-mark" aria-hidden="true">
+            A<span>.</span>
           </span>
           <span className="brand-text">
             <strong>Aschalew Getahun</strong>
@@ -77,16 +77,15 @@ export default function Nav() {
             rel="noreferrer noopener"
             aria-label="Aschalew on GitHub — 28 public repositories"
           >
-            <Github size={16} aria-hidden="true" />
+            <Github size={15} aria-hidden="true" />
             <span className="github-handle">{profile.githubHandle}</span>
-            <span className="github-stats">28 repos</span>
           </a>
           <a className="nav-cv" href={profile.cv} download>
-            <Download size={15} aria-hidden="true" />
+            <Download size={14} aria-hidden="true" />
             <span>CV</span>
           </a>
           <a className="btn btn-primary btn-sm nav-hire" href="#contact">
-            Let’s talk
+            Start a project
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
           <button
@@ -97,7 +96,7 @@ export default function Nav() {
             aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+            {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -120,7 +119,7 @@ export default function Nav() {
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
-          <div className="mobile-menu-meta">
+          <div className="mobile-menu-meta mono">
             <a href={profile.github} target="_blank" rel="noreferrer noopener">
               GitHub
             </a>

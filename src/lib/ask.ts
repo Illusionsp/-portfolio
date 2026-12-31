@@ -16,7 +16,11 @@ export interface AskResult {
   fallback: boolean;
   elapsedMs: number;
   docsSearched: number;
+  topScore: number;
+  threshold: number;
 }
+
+export const RELEVANCE_THRESHOLD = 2.1;
 
 const SYNONYM_GROUPS: string[][] = [
   ['rag', 'retrieval', 'augmented', 'vector', 'grounded', 'citation', 'citations'],
@@ -139,6 +143,8 @@ export function askWork(query: string): AskResult {
       fallback: true,
       elapsedMs: Math.max(0.1, (typeof performance !== 'undefined' ? performance.now() : Date.now()) - started),
       docsSearched: N,
+      topScore: 0,
+      threshold: RELEVANCE_THRESHOLD,
     };
   }
 
@@ -157,6 +163,8 @@ export function askWork(query: string): AskResult {
       fallback: true,
       elapsedMs: Math.max(0.1, (typeof performance !== 'undefined' ? performance.now() : Date.now()) - started),
       docsSearched: N,
+      topScore: 0,
+      threshold: RELEVANCE_THRESHOLD,
     };
   }
 
@@ -193,7 +201,7 @@ export function askWork(query: string): AskResult {
     .sort((a, b) => b.score - a.score || a.doc.entry.id.localeCompare(b.doc.entry.id));
 
   const top = scored[0];
-  const THRESHOLD = 2.1;
+  const THRESHOLD = RELEVANCE_THRESHOLD;
   const elapsed = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - started;
 
   if (!top || top.score < THRESHOLD) {
@@ -207,6 +215,8 @@ export function askWork(query: string): AskResult {
       fallback: true,
       elapsedMs: Math.max(0.1, elapsed),
       docsSearched: N,
+      topScore: Math.round((top?.score ?? 0) * 100) / 100,
+      threshold: THRESHOLD,
     };
   }
 
@@ -229,5 +239,7 @@ export function askWork(query: string): AskResult {
     fallback: false,
     elapsedMs: Math.max(0.1, elapsed),
     docsSearched: N,
+    topScore: Math.round(top.score * 100) / 100,
+    threshold: THRESHOLD,
   };
 }
