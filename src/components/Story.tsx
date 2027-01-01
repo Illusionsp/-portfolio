@@ -4,6 +4,7 @@ import {
   AtSign,
   Briefcase,
   Clock,
+  Download,
   Github,
   GraduationCap,
   Linkedin,
@@ -13,138 +14,131 @@ import {
 import { education, profile, stats, storyActs } from '../data/portfolio';
 import Reveal from './Reveal';
 
-const SEAL_TEXT = 'ASCHALEW GETAHUN · AI ENGINEER · ADDIS ABABA · OPEN TO WORK · ';
-
 export default function Story() {
   return (
     <section className="section about-section" id="story" aria-labelledby="story-title">
       <div className="wrap">
+        <Reveal className="section-head section-head-center">
+          <h2 id="story-title">
+            Aschalew Getahun, <em>Your AI Engineer</em>
+          </h2>
+          <p className="section-lead">
+            A brief introduction to how I got here, how I build, and where it was learned.
+          </p>
+        </Reveal>
+
         <div className="about-grid">
           <aside className="about-side">
             <Reveal className="about-card">
-              <div className="about-seal">
-                <div className="seal-ring" aria-hidden="true">
-                  <svg viewBox="0 0 200 200">
-                    <defs>
-                      <path
-                        id="seal-circle"
-                        d="M 100,100 m -82,0 a 82,82 0 1,1 164,0 a 82,82 0 1,1 -164,0"
-                      />
-                    </defs>
-                    <text>
-                      <textPath href="#seal-circle" startOffset="0">
-                        {SEAL_TEXT}
-                      </textPath>
-                    </text>
-                  </svg>
-                </div>
-                <div className="seal-photo">
-                  <picture>
-                    <source srcSet="/aschalew-portrait.webp" type="image/webp" />
-                    <img
-                      src="/aschalew-portrait.jpg"
-                      alt="Portrait of Aschalew Getahun"
-                      width="880"
-                      height="880"
-                      loading="lazy"
-                    />
-                  </picture>
-                </div>
-                <span className="seal-stamp" aria-hidden="true">
-                  A.
-                </span>
-              </div>
-              <div className="about-card-cap">
-                <span className="status-pill status-pill-dark">
+              <div className="about-photo">
+                <picture>
+                  <source srcSet="/aschalew-portrait.webp" type="image/webp" />
+                  <img
+                    src="/aschalew-portrait.jpg"
+                    alt="Portrait of Aschalew Getahun"
+                    width="880"
+                    height="880"
+                    loading="lazy"
+                  />
+                </picture>
+                <span className="status-pill status-pill-overlay">
                   <span className="status-dot" aria-hidden="true" />
                   Available for work
                 </span>
-                <h3>Aschalew Getahun</h3>
-                <p>AI Engineer — cited, tested, inspectable systems.</p>
+              </div>
+              <div className="about-card-cap">
+                <h3>Hello, I am Aschalew Getahun</h3>
+                <p>AI Engineer building evidence-first systems from Addis Ababa, Ethiopia.</p>
               </div>
             </Reveal>
 
             <Reveal className="about-cred" delay={50}>
               <div className="about-cred-row">
                 <span className="cred-icon">
-                  <MapPin size={16} aria-hidden="true" />
+                  <MapPin size={17} aria-hidden="true" />
                 </span>
                 <div>
-                  <small className="mono">Based in</small>
+                  <small>Based in</small>
                   <strong>{profile.location}</strong>
+                  <span className="cred-meta">{profile.timezone} · overlaps EU &amp; US mornings</span>
                 </div>
-                <span className="cred-tag mono">GMT+3</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
               </div>
               <div className="about-cred-row">
                 <span className="cred-icon">
-                  <GraduationCap size={16} aria-hidden="true" />
+                  <GraduationCap size={17} aria-hidden="true" />
                 </span>
                 <div>
-                  <small className="mono">Studying</small>
+                  <small>Studying</small>
                   <strong>{education[0].title}</strong>
+                  <span className="cred-meta">Addis Ababa Science and Technology University</span>
                 </div>
-                <span className="cred-tag mono">AASTU</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
               </div>
               <div className="about-cred-row">
                 <span className="cred-icon">
-                  <Github size={16} aria-hidden="true" />
+                  <Github size={17} aria-hidden="true" />
                 </span>
                 <div>
-                  <small className="mono">Building in public</small>
+                  <small>Building in public</small>
                   <strong>{stats[0].value} public repositories</strong>
+                  <span className="cred-meta">Open-source RAG, agents and data pipelines</span>
                 </div>
-                <span className="cred-tag mono">Open source</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
               </div>
               <div className="about-cred-row">
                 <span className="cred-icon">
-                  <Briefcase size={16} aria-hidden="true" />
+                  <Briefcase size={17} aria-hidden="true" />
                 </span>
                 <div>
-                  <small className="mono">Engagements</small>
+                  <small>Engagements</small>
                   <strong>Freelance &amp; contract</strong>
+                  <span className="cred-meta">Remote-friendly · clear async communication</span>
                 </div>
-                <span className="cred-tag mono">Remote</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
               </div>
             </Reveal>
 
             <Reveal className="about-side-actions" delay={80}>
               <div className="about-socials">
                 <a href={profile.github} target="_blank" rel="noreferrer noopener" aria-label="GitHub">
-                  <Github size={17} aria-hidden="true" />
+                  <Github size={18} aria-hidden="true" />
                 </a>
                 <a href={profile.linkedin} target="_blank" rel="noreferrer noopener" aria-label="LinkedIn">
-                  <Linkedin size={17} aria-hidden="true" />
+                  <Linkedin size={18} aria-hidden="true" />
                 </a>
                 <a href={profile.x} target="_blank" rel="noreferrer noopener" aria-label="X / Twitter">
-                  <AtSign size={17} aria-hidden="true" />
+                  <AtSign size={18} aria-hidden="true" />
                 </a>
                 <a href={`mailto:${profile.email}`} aria-label="Email Aschalew">
-                  <Mail size={17} aria-hidden="true" />
+                  <Mail size={18} aria-hidden="true" />
                 </a>
               </div>
               <a className="btn btn-outline about-connect" href="#contact">
                 Connect with me
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
+              <a className="btn btn-outline about-cv" href={profile.cv} download>
+                <Download size={15} aria-hidden="true" />
+                Download CV
+              </a>
             </Reveal>
           </aside>
 
           <div className="about-main">
-            <Reveal className="section-head about-head">
-              <span className="eyebrow">04 / About</span>
-              <h2 id="story-title">
-                From café back offices to <em>retrieval pipelines.</em>
-              </h2>
-              <p className="section-lead">
-                Three chapters that explain how I work — and why I care more about reliability than
-                hype.
+            <Reveal className="panel-card about-about">
+              <div className="numbered-head">
+                <span className="numbered-num">01</span>
+                <h3>About</h3>
+              </div>
+              <p className="about-intro">
+                I’m Aschalew Getahun, an AI engineer based in Addis Ababa. I build cited RAG
+                assistants, multi-agent workflows and resilient data pipelines — the unglamorous
+                parts that decide whether an AI feature is useful, affordable and safe to depend on.
               </p>
-            </Reveal>
-
-            <Reveal delay={60}>
               <dl className="about-facts">
                 <div className="about-fact">
-                  <dt className="mono">
+                  <dt>
                     <span className="fact-icon">
                       <MapPin size={15} aria-hidden="true" />
                     </span>
@@ -153,16 +147,16 @@ export default function Story() {
                   <dd>{profile.location}</dd>
                 </div>
                 <div className="about-fact">
-                  <dt className="mono">
+                  <dt>
                     <span className="fact-icon">
                       <Clock size={15} aria-hidden="true" />
                     </span>
-                    Timezone
+                    Working hours
                   </dt>
                   <dd>{profile.timezone} · overlaps EU &amp; US mornings</dd>
                 </div>
                 <div className="about-fact">
-                  <dt className="mono">
+                  <dt>
                     <span className="fact-icon">
                       <span className="status-dot" aria-hidden="true" />
                     </span>
@@ -171,7 +165,7 @@ export default function Story() {
                   <dd>Open to freelance &amp; contract</dd>
                 </div>
                 <div className="about-fact">
-                  <dt className="mono">
+                  <dt>
                     <span className="fact-icon">
                       <Briefcase size={15} aria-hidden="true" />
                     </span>
@@ -187,11 +181,13 @@ export default function Story() {
                 <Reveal key={act.act} delay={index * 55}>
                   <article className="about-chapter">
                     <div className="chapter-aside">
-                      <span className="chapter-num mono">{act.act}</span>
-                      <span className="chapter-kicker mono">{act.kicker}</span>
+                      <span className="chapter-num">{String(index + 2).padStart(2, '0')}</span>
+                      <div>
+                        <h3>{act.title}</h3>
+                        <span className="chapter-kicker">{act.kicker}</span>
+                      </div>
                     </div>
                     <div className="chapter-body">
-                      <h3>{act.title}</h3>
                       <p>{act.body}</p>
                       <p className="chapter-body2">{act.body2}</p>
                       <a className="text-link" href={act.link.href}>

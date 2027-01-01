@@ -7,12 +7,11 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-top">
           <a className="brand" href="#top" aria-label="Aschalew Getahun — back to top">
-            <span className="brand-mark" aria-hidden="true">
-              A<span>.</span>
+            <span className="brand-avatar" aria-hidden="true">
+              <img src="/avatar-64.png" alt="" width="40" height="40" />
             </span>
             <span className="brand-text">
-              <strong>Aschalew Getahun</strong>
-              <small>AI Engineer · Addis Ababa</small>
+              <strong>Aschalew</strong>
             </span>
           </a>
           <div className="footer-socials">
@@ -47,11 +46,14 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Aschalew Getahun · AI systems that show their work.</p>
-          <a className="back-top" href="#top">
-            Back to top
-            <ArrowUp size={15} aria-hidden="true" />
-          </a>
+          <p>© {new Date().getFullYear()} Aschalew Getahun</p>
+          <div className="footer-bottom-right">
+            <span>All rights reserved</span>
+            <a className="back-top" href="#top">
+              Back to top
+              <ArrowUp size={14} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

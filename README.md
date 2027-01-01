@@ -5,9 +5,10 @@
 A portfolio for **Aschalew Getahun**, an AI engineer building evidence-first RAG assistants,
 multi-agent workflows and self-healing data pipelines. Built with Vite, React 19 and TypeScript.
 
-The design is a **“Systems Lab, paper edition”** theme: warm paper lattice background, a floating
-centered nav pill, white hairline-bordered cards, two-tone editorial serif headings, mono technical
-labels, and electric cobalt and signal orange accents. A small orbital seal stands in for the portrait.
+The design is a **monochrome editorial** theme: warm off-white grid background, a floating centered
+nav pill, white framed windows and hairline-bordered cards, large two-tone Outfit display headings with
+Plus Jakarta Sans body text, mono technical labels and a restrained olive-gold accent. The story band
+uses the portrait card as its sticky left rail.
 
 ## What’s inside
 
@@ -15,12 +16,13 @@ labels, and electric cobalt and signal orange accents. A small orbital seal stan
   EvidenceGate window paired with a “Company Brain” featured-file preview.
 - **EvidenceGate** — a live retrieval trace (retrieve → gate → cited answer) that runs on-device and
   refuses out-of-scope questions instead of guessing.
-- **Selected work** — eight case files with category filters, a sticky live preview stage on desktop,
+- **Recent Developments** — eight case files with category filters, a sticky live preview stage on desktop,
   diagrams, metrics, stacks and full case-study modals.
-- **Services & approach** — four service rows, four engineering-principle cards and a four-step
-  delivery process board.
-- **Story** — a sticky profile band (orbital seal card, four credential rows, socials, “Connect with me”)
-  beside a facts grid and three numbered story chapters.
+- **Process & principles** — four process cards (icon, numbered badge, step box), a 2×2 check-style
+  principles grid and an approach strip.
+- **Story** — a sticky profile band (portrait card, credential rows, socials, “Connect with me”) beside a
+  “01 About” facts grid and three numbered story chapters.
+- **Services** — one large white panel with a 2-column service grid, badges and CTAs.
 - **Experience & toolkit** — roles, education, a “currently” card and a grouped skill matrix.
 - **Contact** — a bordered panel with copy-to-clipboard email, direct links, availability and a `mailto:`
   enquiry form.
@@ -31,7 +33,7 @@ labels, and electric cobalt and signal orange accents. A small orbital seal stan
 ## Tech
 
 Vite · React 19 · TypeScript · lucide-react · plain CSS with design tokens (no UI framework).
-Fonts: Instrument Serif, Schibsted Grotesk, JetBrains Mono, self-hosted via Fontsource.
+Fonts: Outfit, Plus Jakarta Sans, JetBrains Mono, self-hosted via Fontsource.
 
 ## Quick start
 

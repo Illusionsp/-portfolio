@@ -57,12 +57,11 @@ export default function Nav() {
       <div className="nav-shell">
         <div className="nav-wrap">
           <a className="brand" href="#top" aria-label="Aschalew Getahun — back to top" onClick={() => setOpen(false)}>
-            <span className="brand-mark" aria-hidden="true">
-              A<span>.</span>
+            <span className="brand-avatar" aria-hidden="true">
+              <img src="/avatar-64.png" alt="" width="40" height="40" />
             </span>
             <span className="brand-text">
               <strong>Aschalew</strong>
-              <small>AI Engineer</small>
             </span>
           </a>
 

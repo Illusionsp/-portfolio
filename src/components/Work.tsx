@@ -42,22 +42,31 @@ export default function Work() {
   return (
     <section className="section work-section" id="work" aria-labelledby="work-title">
       <div className="wrap">
-        <Reveal className="section-head section-head-split">
-          <div>
-            <span className="eyebrow">01 / Selected work</span>
+        <Reveal className="section-head work-head">
+          <div className="head-copy">
             <h2 id="work-title">
-              Case files, <em>not demos.</em>
+              Recent <em>Developments</em>
+              <span className="title-arrow" aria-hidden="true">
+                <ArrowUpRight size={19} />
+              </span>
             </h2>
-          </div>
-          <div className="section-head-side">
             <p className="section-lead">
-              Eight systems from my GitHub, each with the problem, the architecture and the engineering
-              calls behind it. Hover a file to preview it, then open the full brief.
+              Eight systems from my GitHub, each with the problem, the architecture and the
+              engineering calls behind it. Hover a file to preview it, then open the full brief.
             </p>
-            <a className="ghost-link" href={profile.github} target="_blank" rel="noreferrer noopener">
+          </div>
+          <div className="head-actions">
+            <a
+              className="btn btn-outline"
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
               <Github size={16} aria-hidden="true" />
-              All 28 repositories
-              <ArrowUpRight size={14} aria-hidden="true" />
+              See All Projects
+            </a>
+            <a className="btn btn-primary" href="#contact">
+              Contact Now
             </a>
           </div>
         </Reveal>
@@ -73,11 +82,11 @@ export default function Work() {
                 onClick={() => setActiveFilter(filter)}
               >
                 {filter}
-                <span className="filter-count mono">{String(counts[filter]).padStart(2, '0')}</span>
+                <span className="filter-count">{String(counts[filter]).padStart(2, '0')}</span>
               </button>
             ))}
           </div>
-          <span className="filter-result mono" aria-live="polite">
+          <span className="filter-result" aria-live="polite">
             showing {String(visible.length).padStart(2, '0')} / {String(caseStudies.length).padStart(2, '0')}
           </span>
         </Reveal>
