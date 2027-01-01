@@ -1,25 +1,37 @@
 # Aschalew Getahun — AI Engineer Portfolio
 
-A freelance-focused portfolio for **Aschalew Getahun**, built with Vite, React 19 and TypeScript.
-Design direction: **Systems Lab** — warm ivory paper, near-black ink, electric cobalt, editorial serif
-headlines and mono technical labels. The visual system is built around evidence-first AI engineering
-rather than a generic developer-portfolio template.
+**Live:** https://aschalew-portfolio-mu.vercel.app
 
-## What is inside
+A portfolio for **Aschalew Getahun**, an AI engineer building evidence-first RAG assistants,
+multi-agent workflows and self-healing data pipelines. Built with Vite, React 19 and TypeScript.
 
-- **Hero & evidence gate** — positioning, availability, CV download and a live retrieval trace panel
-  (retrieve → gate → cited answer) that runs on the same on-device engine as “Ask my work”.
-- **Proof bar** — four GitHub and delivery numbers in a dark band under the hero.
-- **Selected work** — eight case files with filters, mini engineering diagrams, metrics, tech stacks and
-  full case-study modals; plus a compact lab-notes index of six more repositories.
-- **Services, approach & process** — outcome-focused RAG, agent, scraping and full-stack offers, four
-  engineering principles and a four-step delivery process.
-- **Story, experience & skills** — a portrait-led about section, the café/restaurant full-stack chapter
-  through to evidence-first AI, experience, education and a grouped toolkit.
-- **Contact** — copy-to-clipboard email, direct links, availability card and a `mailto:` enquiry form.
-- **“Ask my work”** — an on-device retrieval demo that searches 24 curated notes in the browser using
-  BM25-style keyword scoring. It shows the matched sources and refuses out-of-scope questions instead of
-  guessing. No backend, API key or LLM call is involved.
+The design is a **“Systems Lab, paper edition”** theme: warm paper lattice background, a floating
+centered nav pill, white hairline-bordered cards, two-tone editorial serif headings, mono technical
+labels, and electric cobalt and signal orange accents. A small orbital seal stands in for the portrait.
+
+## What’s inside
+
+- **Hero** — positioning, availability, CV download, two rotated evidence notes and a dark
+  EvidenceGate window paired with a “Company Brain” featured-file preview.
+- **EvidenceGate** — a live retrieval trace (retrieve → gate → cited answer) that runs on-device and
+  refuses out-of-scope questions instead of guessing.
+- **Selected work** — eight case files with category filters, a sticky live preview stage on desktop,
+  diagrams, metrics, stacks and full case-study modals.
+- **Services & approach** — four service rows, four engineering-principle cards and a four-step
+  delivery process board.
+- **Story** — a sticky profile band (orbital seal card, four credential rows, socials, “Connect with me”)
+  beside a facts grid and three numbered story chapters.
+- **Experience & toolkit** — roles, education, a “currently” card and a grouped skill matrix.
+- **Contact** — a bordered panel with copy-to-clipboard email, direct links, availability and a `mailto:`
+  enquiry form.
+- **“Ask my work”** — an on-device retrieval demo (bottom-center pill) that searches 24 curated notes
+  with BM25-style keyword scoring, shows matched sources and refuses out-of-scope questions. No backend,
+  API key or LLM call is involved.
+
+## Tech
+
+Vite · React 19 · TypeScript · lucide-react · plain CSS with design tokens (no UI framework).
+Fonts: Instrument Serif, Schibsted Grotesk, JetBrains Mono, self-hosted via Fontsource.
 
 ## Quick start
 
@@ -37,37 +49,31 @@ Requires Node.js 20+.
 
 | What | Where |
 | --- | --- |
-| Profile links, stats, case studies, services, story, experience, skills | `src/data/portfolio.ts` |
-| Notes and suggested questions for the “Ask my work” demo | `src/data/knowledge.ts` |
+| Profile, links, stats, case studies, services, story, experience, skills | `src/data/portfolio.ts` |
+| Notes and suggested questions for “Ask my work” | `src/data/knowledge.ts` |
 | Retrieval scoring, synonyms and fallback rules | `src/lib/ask.ts` |
 | Page sections | `src/components/` |
-| Styles (design tokens, sections, visuals, widget, responsive) | `src/styles/` |
-| CV, portrait, avatars, OG image, robots.txt | `public/` |
+| Design tokens and styles | `src/styles/` (imported in `src/styles.css`) |
+| CV, portrait, avatars, OG image | `public/` |
+
+`labProjects` in `portfolio.ts` is kept for later but is not currently rendered on the page.
 
 ### “Ask my work” behaviour
 
-- Text is lowercased, stop words are dropped, then tokens are lightly normalised and scored with BM25
-  plus a small synonym expansion.
-- A question containing a word that appears in neither the notes nor the synonym list (for example
-  “Rust” or “football”) gets a fallback answer with no sources.
-- Titles are boosted so project questions (“What is Multimodal RAG?”) return the matching project note.
-- To add a note, append an entry to `knowledgeBase` in `src/data/knowledge.ts` and, if it introduces new
-  vocabulary, add relevant synonyms in `SYNONYM_GROUPS` in `src/lib/ask.ts`.
-
-## Assets
-
-- `public/Aschalew_Getahun_CV.pdf` — downloadable CV (also linked from the nav and hero).
-- `public/og-cover.png` — 1200×630 social preview image in the Systems Lab identity.
-- `public/aschalew-portrait.webp` / `.jpg` — about-section portrait.
-- `public/avatar.png`, `public/avatar-64.png` — favicon and social assets.
+Queries are tokenized, stop words dropped, terms lightly normalised, then every note is scored with BM25
+plus a small synonym expansion and a title-match boost. If the question introduces a word the notes and
+synonyms never mention, or the top score falls below the relevance threshold, the widget returns a
+fallback answer with no sources. Answers are pre-written per note — the demo is deterministic and
+retrieval-only by design.
 
 ## Deployment
 
-This is a static single-page site. On Vercel, Netlify or Cloudflare Pages use:
+The site is a static SPA, deployed manually to Vercel from the repository root:
 
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
-- **Node version:** 20+
+```bash
+npx --yes vercel@latest deploy --prod --yes
+```
 
-After attaching a custom domain, update the absolute URLs in `index.html` (`og:url`, etc.) and add a
-`sitemap.xml` if you want one listed in `robots.txt`.
+Build command `npm run build`, output directory `dist`, Node 20+. Any static host (Netlify, Cloudflare
+Pages) works the same way. GitHub auto-deploy is not wired up, so push to `main` first, then run the
+deploy command.
