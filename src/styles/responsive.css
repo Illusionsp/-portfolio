@@ -179,10 +179,6 @@
     height: 40px;
   }
 
-  .lab-list {
-    grid-template-columns: 1fr;
-  }
-
   .skill-row {
     grid-template-columns: 1fr;
     gap: 10px;
@@ -498,26 +494,6 @@
     height: 38px;
   }
 
-  .lab-block {
-    padding: 20px 16px;
-    border-radius: 16px;
-  }
-
-  .lab-head {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  .lab-head h3 {
-    font-size: 1.75rem;
-  }
-
-  .lab-item {
-    gap: 10px;
-  }
-
   .service-row {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -795,12 +771,6 @@
   .ask-fab {
     bottom: 12px;
     height: 44px;
-  }
-}
-
-@media (max-width: 560px) {
-  .lab-list {
-    grid-template-columns: 1fr;
   }
 }
 

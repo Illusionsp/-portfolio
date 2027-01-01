@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, BookOpen, Github } from 'lucide-react';
-import { caseStudies, labProjects, profile, type CaseStudy, type Category } from '../data/portfolio';
+import { ArrowUpRight, BookOpen, Github } from 'lucide-react';
+import { caseStudies, profile, type CaseStudy, type Category } from '../data/portfolio';
 import CaseStudyModal from './CaseStudyModal';
 import ProjectVisual from './ProjectVisual';
 import Reveal from './Reveal';
@@ -197,40 +197,6 @@ export default function Work() {
             </aside>
           )}
         </div>
-
-        <Reveal className="lab-block">
-          <div className="lab-head">
-            <div>
-              <span className="eyebrow">Lab notes</span>
-              <h3>More from the workbench.</h3>
-            </div>
-            <a className="ghost-link" href={profile.github} target="_blank" rel="noreferrer noopener">
-              Browse GitHub
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
-          </div>
-          <div className="lab-list">
-            {labProjects.map((project, index) => (
-              <a
-                key={project.title}
-                className="lab-item"
-                href={project.repo}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                <span className="mono lab-num">{String(index + 1).padStart(2, '0')}</span>
-                <div>
-                  <strong>{project.title}</strong>
-                  <p>{project.summary}</p>
-                  <span className="mono lab-stack">{project.stack}</span>
-                </div>
-                <span className="lab-arrow" aria-hidden="true">
-                  <ArrowUpRight size={17} />
-                </span>
-              </a>
-            ))}
-          </div>
-        </Reveal>
       </div>
 
       <CaseStudyModal project={selected} onClose={closeModal} />
