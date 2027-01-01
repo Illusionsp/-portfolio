@@ -58,7 +58,7 @@ export default function Nav() {
         <div className="nav-wrap">
           <a className="brand" href="#top" aria-label="Aschalew Getahun — back to top" onClick={() => setOpen(false)}>
             <span className="brand-avatar" aria-hidden="true">
-              <img src="/avatar-64.png" alt="" width="40" height="40" />
+              <img src="/aschalew-portrait.webp" alt="" width="40" height="40" />
             </span>
             <span className="brand-text">
               <strong>Aschalew</strong>
